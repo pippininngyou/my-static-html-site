@@ -2,16 +2,12 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>My Static HTML Site</title>
+  <title>数当てゲーム | Number Guessing Game</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Azure Static Web Apps Demo</h1>
-  <p>GitHub Actions からデプロイしています。</p>
 
-  <hr> <!-- 区切り線 -->
-
-  <!-- ここからゲーム要素 -->
+  <!-- 余計なテキストを排除し、ゲーム画面だけに集中させます -->
   <div class="game-container">
     <h2>🔢 数当てゲーム (1〜100)</h2>
     <p>1から100の間で、AIが決めた数字を当ててみてね！</p>
@@ -24,7 +20,6 @@
   </div>
 
   <script>
-    // 1〜100のランダムな数字を生成
     let targetNumber = Math.floor(Math.random() * 100) + 1;
     let attempts = 0;
 
@@ -54,7 +49,7 @@
         message.style.color = "#0078d4";
       }
       
-      input.value = ""; // 入力欄をクリア
+      input.value = "";
       input.focus();
     }
 
