@@ -1,27 +1,27 @@
+/* 📄 style.css */
 body {
   font-family: sans-serif;
-  margin: 40px;
+  margin: 0;
   background-color: #f5f5f5;
   color: #333;
-}
-
-h1 {
-  color: #0078d4;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid #ddd;
-  margin: 30px 0;
+  
+  /* 画面の縦横中央に要素を配置するための設定 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* 画面全体の高さに合わせる */
 }
 
 /* ゲーム部分のデザイン */
 .game-container {
   background-color: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   max-width: 400px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center; /* 中の文字やボタンも中央寄せに */
 }
 
 input[type="number"] {
@@ -30,7 +30,7 @@ input[type="number"] {
   border: 1px solid #ccc;
   border-radius: 4px;
   width: 120px;
-  margin-right: 10px;
+  margin-bottom: 10px; /* スマホ表示なども考慮して少し下に余白を */
 }
 
 button {
@@ -41,6 +41,7 @@ button {
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  display: inline-block;
 }
 
 button:hover {
@@ -55,5 +56,5 @@ button:hover {
 
 #resetBtn {
   background-color: #2b88d8;
-  margin-top: 10px;
+  margin-top: 15px;
 }
