@@ -8,5 +8,63 @@
 <body>
   <h1>Azure Static Web Apps Demo</h1>
   <p>GitHub Actions からデプロイしています。</p>
+
+  <hr> <!-- 区切り線 -->
+
+  <!-- ここからゲーム要素 -->
+  <div class="game-container">
+    <h2>🔢 数当てゲーム (1〜100)</h2>
+    <p>1から100の間で、AIが決めた数字を当ててみてね！</p>
+    
+    <input type="number" id="guessInput" min="1" max="100" placeholder="数字を入力">
+    <button onclick="checkGuess()">予想する</button>
+    
+    <p id="message" class="message"></p>
+    <button id="resetBtn" onclick="resetGame()" style="display:none;">もう一度遊ぶ</button>
+  </div>
+
+  <script>
+    // 1〜100のランダムな数字を生成
+    let targetNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      const input = document.getElementById("guessInput");
+      const message = document.getElementById("message");
+      const resetBtn = document.getElementById("resetBtn");
+      const guess = parseInt(input.value);
+
+      if (isNaN(guess) || guess < 1 || guess > 100) {
+        message.innerText = "1から100までの正しい数字を入力してね！";
+        message.style.color = "red";
+        return;
+      }
+
+      attempts++;
+
+      if (guess === targetNumber) {
+        message.innerText = `🎉 正解！ ${attempts}回目で当てました！`;
+        message.style.color = "green";
+        resetBtn.style.display = "inline-block";
+      } else if (guess > targetNumber) {
+        message.innerText = "もっと【小さい】数字だよ！👇";
+        message.style.color = "#d9383a";
+      } else {
+        message.innerText = "もっと【大きい】数字だよ！👆";
+        message.style.color = "#0078d4";
+      }
+      
+      input.value = ""; // 入力欄をクリア
+      input.focus();
+    }
+
+    function resetGame() {
+      targetNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById("message").innerText = "";
+      document.getElementById("resetBtn").style.display = "none";
+      document.getElementById("guessInput").value = "";
+    }
+  </script>
 </body>
 </html>

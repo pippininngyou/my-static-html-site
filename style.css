@@ -2,8 +2,58 @@ body {
   font-family: sans-serif;
   margin: 40px;
   background-color: #f5f5f5;
+  color: #333;
 }
 
 h1 {
-  color: #0078d4
+  color: #0078d4;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 30px 0;
+}
+
+/* ゲーム部分のデザイン */
+.game-container {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  max-width: 400px;
+}
+
+input[type="number"] {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 120px;
+  margin-right: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #005a9e;
+}
+
+.message {
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+#resetBtn {
+  background-color: #2b88d8;
+  margin-top: 10px;
 }
